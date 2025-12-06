@@ -1,0 +1,115 @@
+{
+    "name": "Italian Grand Prix (Monza)",
+    "location": "Monza, Italy",
+    "length_m": 5793,
+    "direction": "clockwise",
+    "sectors": [
+        {
+            "id": 1,
+            "label": "S1",
+            "visualId": "sector-1-visual",
+            "startRatio": 0.0,
+            "endRatio": 0.35
+        },
+        {
+            "id": 2,
+            "label": "S2",
+            "visualId": "sector-2-visual",
+            "startRatio": 0.35,
+            "endRatio": 0.70
+        },
+        {
+            "id": 3,
+            "label": "S3",
+            "visualId": "sector-3-visual",
+            "startRatio": 0.70,
+            "endRatio": 1.0
+        }
+    ],
+    "corners": [
+        {
+            "id": "T1",
+            "name": "Variante del Rettifilo",
+            "pathId": "corner-T1",
+            "speed_kph": 75,
+            "gear": 2,
+            "tooltipAnchor": [
+                580,
+                520
+            ]
+        },
+        {
+            "id": "T3",
+            "name": "Curva Grande",
+            "pathId": "corner-T3",
+            "speed_kph": 310,
+            "gear": 8,
+            "tooltipAnchor": [
+                620,
+                380
+            ]
+        },
+        {
+            "id": "T4",
+            "name": "Variante della Roggia",
+            "pathId": "corner-T4",
+            "speed_kph": 110,
+            "gear": 3,
+            "tooltipAnchor": [
+                480,
+                270
+            ]
+        },
+        {
+            "id": "T6",
+            "name": "Lesmo 1 & 2",
+            "pathId": "corner-T6",
+            "speed_kph": 180,
+            "gear": 4,
+            "tooltipAnchor": [
+                420,
+                120
+            ]
+        },
+        {
+            "id": "T8",
+            "name": "Variante Ascari",
+            "pathId": "corner-T8",
+            "speed_kph": 170,
+            "gear": 4,
+            "tooltipAnchor": [
+                210,
+                280
+            ]
+        },
+        {
+            "id": "T11",
+            "name": "Curva Alboreto (Parabolica)",
+            "pathId": "corner-T11",
+            "speed_kph": 210,
+            "gear": 5,
+            "tooltipAnchor": [
+                80,
+                580
+            ]
+        }
+    ],
+    "mockTelemetry": {
+        "totalTime": 81000,
+        "sectorTimes": [
+            26.4,
+            27.1,
+            27.5
+        ],
+        "fastestSectors": [
+            false,
+            true,
+            true
+        ],
+        "personalBestSectors": [
+            true,
+            false,
+            false
+        ]
+    }
+}

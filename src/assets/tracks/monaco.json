@@ -1,0 +1,151 @@
+{
+    "name": "Monaco Grand Prix",
+    "location": "Monte Carlo, Monaco",
+    "length_m": 3337,
+    "direction": "clockwise",
+    "sectors": [
+        {
+            "id": 1,
+            "label": "S1",
+            "colorVar": "--sector-1",
+            "visualId": "sector-1-visual",
+            "startRatio": 0.0,
+            "endRatio": 0.33
+        },
+        {
+            "id": 2,
+            "label": "S2",
+            "colorVar": "--sector-2",
+            "visualId": "sector-2-visual",
+            "startRatio": 0.33,
+            "endRatio": 0.66
+        },
+        {
+            "id": 3,
+            "label": "S3",
+            "colorVar": "--sector-3",
+            "visualId": "sector-3-visual",
+            "startRatio": 0.66,
+            "endRatio": 1.0
+        }
+    ],
+    "corners": [
+        {
+            "id": "T1",
+            "name": "Sainte Devote",
+            "pathId": "corner-T1",
+            "speed_kph": 105,
+            "gear": 3,
+            "tooltipAnchor": [
+                450,
+                400
+            ]
+        },
+        {
+            "id": "T3",
+            "name": "Massenet",
+            "pathId": "corner-T3",
+            "speed_kph": 140,
+            "gear": 4,
+            "tooltipAnchor": [
+                540,
+                310
+            ]
+        },
+        {
+            "id": "T4",
+            "name": "Casino Square",
+            "pathId": "corner-T4",
+            "speed_kph": 130,
+            "gear": 3,
+            "tooltipAnchor": [
+                550,
+                260
+            ]
+        },
+        {
+            "id": "T6",
+            "name": "Grand Hotel Hairpin",
+            "pathId": "corner-T6",
+            "speed_kph": 45,
+            "gear": 1,
+            "tooltipAnchor": [
+                360,
+                340
+            ]
+        },
+        {
+            "id": "T8",
+            "name": "Portier",
+            "pathId": "corner-T8",
+            "speed_kph": 80,
+            "gear": 2,
+            "tooltipAnchor": [
+                420,
+                200
+            ]
+        },
+        {
+            "id": "T10",
+            "name": "Nouvelle Chicane",
+            "pathId": "corner-T10",
+            "speed_kph": 60,
+            "gear": 2,
+            "tooltipAnchor": [
+                550,
+                320
+            ]
+        },
+        {
+            "id": "T13",
+            "name": "Louis Chiron",
+            "pathId": "corner-T13",
+            "speed_kph": 200,
+            "gear": 5,
+            "tooltipAnchor": [
+                480,
+                350
+            ]
+        },
+        {
+            "id": "T15",
+            "name": "Swimming Pool (Exit)",
+            "pathId": "corner-T15",
+            "speed_kph": 145,
+            "gear": 4,
+            "tooltipAnchor": [
+                530,
+                410
+            ]
+        },
+        {
+            "id": "T18",
+            "name": "La Rascasse",
+            "pathId": "corner-T18",
+            "speed_kph": 65,
+            "gear": 2,
+            "tooltipAnchor": [
+                470,
+                470
+            ]
+        }
+    ],
+    "mockTelemetry": {
+        "totalTime": 72000,
+        "sectorTimes": [
+            19.2,
+            35.1,
+            17.7
+        ],
+        "fastestSectors": [
+            true,
+            false,
+            true
+        ],
+        "personalBestSectors": [
+            false,
+            true,
+            false
+        ]
+    }
+}

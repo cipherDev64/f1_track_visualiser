@@ -1,0 +1,318 @@
+@import url('https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+:root {
+  /* F1 Palette & Semantics */
+  --sector-1: #FF6B6B;
+  --sector-2: #39C0C0;
+  --sector-3: #FFD54F;
+  --fastest: #9B59FF;
+  --personal-best: #2ECC71;
+
+  --font-primary: 'Titillium Web', sans-serif;
+
+  /* Layout */
+  --canvas-max-width: 1000px;
+  --border-radius: 12px;
+}
+
+.theme-dark {
+  --bg-app: #15151E;
+  --bg-card: #1E1E2C;
+  --text-primary: #FFFFFF;
+  --text-secondary: #8F90A6;
+  --track-stroke: #383842;
+  --track-stroke-active: #E0E0E0;
+  --tooltip-bg: rgba(20, 20, 30, 0.95);
+  background-color: var(--bg-app);
+  /* Body default */
+  color: var(--text-primary);
+}
+
+.theme-light {
+  --bg-app: #F5F6F8;
+  --bg-card: #FFFFFF;
+  --text-primary: #15151E;
+  --text-secondary: #6B6B7F;
+  --track-stroke: #E0E0E0;
+  --track-stroke-active: #15151E;
+  --tooltip-bg: rgba(255, 255, 255, 0.95);
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-primary);
+  transition: background-color 0.3s, color 0.3s;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+
+#root {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.app-container {
+  width: 100%;
+  max-width: var(--canvas-max-width);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Header & Controls */
+.track-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--track-stroke);
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.header-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+h1 {
+  margin: 0;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-style: italic;
+  letter-spacing: 0.5px;
+}
+
+.track-meta {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.select-input {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--track-stroke);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-weight: 600;
+}
+
+.controls {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.btn {
+  background: transparent;
+  border: 1px solid var(--track-stroke);
+  color: var(--text-primary);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn:hover {
+  background: var(--track-stroke);
+}
+
+.btn-primary {
+  background: #E10600;
+  /* F1 Red */
+  border-color: #E10600;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #B30000;
+}
+
+/* Switch Toggle */
+.toggle-switch {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.toggle-switch input {
+  display: none;
+}
+
+.slider {
+  width: 36px;
+  height: 20px;
+  background-color: var(--track-stroke);
+  border-radius: 20px;
+  position: relative;
+  transition: 0.3s;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  left: 2px;
+  bottom: 2px;
+  background-color: white;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+input:checked+.slider {
+  background-color: var(--sector-2);
+}
+
+input:checked+.slider::before {
+  transform: translateX(16px);
+}
+
+/* Visualization Stage */
+.visualizer-stage {
+  position: relative;
+  background: var(--bg-card);
+  border-radius: var(--border-radius);
+  padding: 2rem;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
+  min-height: 400px;
+  display: flex;
+  /* Centering */
+  align-items: center;
+  justify-content: center;
+}
+
+.svg-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+svg {
+  width: 100%;
+  height: auto;
+  max-height: 600px;
+}
+
+/* SVG Interactions (Ported) */
+.track-path {
+  stroke: transparent;
+  fill: none;
+  transition: stroke 0.2s, transform 0.18s cubic-bezier(.2, .9, .3, 1), filter 0.18s;
+  transform-origin: center;
+}
+
+.track-path:focus-visible {
+  outline: none;
+  stroke: var(--track-stroke-active);
+  stroke-opacity: 0.5;
+}
+
+.track-path.hover {
+  transform: scale(1.02);
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.45));
+  stroke: var(--track-stroke-active);
+  stroke-width: 6;
+}
+
+/* Playback Dot */
+.telemetry-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  top: 0;
+  left: 0;
+  /* Base position, transformed via JS */
+  pointer-events: none;
+  margin-top: -5px;
+  /* Center anchor */
+  margin-left: -5px;
+  z-index: 10;
+}
+
+.playback-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  z-index: 20;
+}
+
+/* Tooltip Override */
+.tooltip {
+  position: absolute;
+  /* Relative to stage now */
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--tooltip-bg);
+  color: var(--text-primary);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--track-stroke);
+  pointer-events: none;
+  z-index: 100;
+  min-width: 160px;
+  /* React controls visibility via render, but we kept .show class logic? No, conditional render. */
+}
+
+.tooltip-header {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--track-stroke);
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+
+.tt-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--text-primary);
+}
+
+.stat {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+
+.label {
+  color: var(--text-secondary);
+}
+
+.value {
+  font-family: monospace;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .app-container {
+    padding: 1rem;
+  }
+
+  .track-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

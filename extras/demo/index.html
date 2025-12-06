@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1 Track Visualizer - Monaco</title>
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Using Titillium Web as a fallback for the official F1 font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body class="theme-dark">
+
+    <main class="app-container">
+        <header class="track-header">
+            <div class="header-content">
+                <h1 id="track-name">Monaco GP</h1>
+                <div class="track-meta" id="track-meta">
+                    <span class="meta-item">Loading track data...</span>
+                </div>
+            </div>
+            <div class="controls">
+                <button id="btn-theme" class="btn" aria-label="Toggle Dark/Light Theme">
+                    <span class="icon">◑</span> Theme
+                </button>
+                <div class="control-group">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="toggle-sectors">
+                        <span class="slider"></span>
+                        <span class="label-text">Show Sectors</span>
+                    </label>
+                </div>
+                <button id="btn-simulate" class="btn btn-primary">
+                    ▶ Simulate Lap
+                </button>
+            </div>
+        </header>
+
+        <div class="visualizer-stage" id="stage" role="application" aria-label="Interactive Track Map">
+            <!-- SVG will be injected here -->
+            <div class="loader">Loading Assets...</div>
+        </div>
+
+        <!-- Floating Tooltip -->
+        <div id="tooltip" class="tooltip" role="status" aria-hidden="true">
+            <div class="tooltip-header">
+                <span class="tt-title">Corner Name</span>
+                <span class="tt-tag">S1</span>
+            </div>
+            <div class="tooltip-body">
+                <div class="stat">
+                    <span class="label">Speed</span>
+                    <span class="value">105 km/h</span>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="app.js" type="module"></script>
+</body>
+</html>
